@@ -1,0 +1,948 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fb_page"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@color/fb_card"
+            android:gravity="center_vertical"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp">
+
+            <Button
+                android:id="@+id/headerBackBtn"
+                android:layout_width="42dp"
+                android:layout_height="48dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:text="←"
+                android:textSize="22sp"
+                android:textColor="@color/text"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:visibility="gone"/>
+
+            <Button
+                android:id="@+id/avatarBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:minWidth="0dp"
+                android:text="#73"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_send_circle"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <View
+                        android:id="@+id/headerDot"
+                        android:layout_width="9dp"
+                        android:layout_height="9dp"
+                        android:layout_marginEnd="9dp"/>
+
+                    <TextView
+                        android:id="@+id/headerGroup"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="MeshChat"
+                        android:textColor="@color/fb_blue"
+                        android:textSize="17sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="-0.01"
+                        android:maxLines="1"
+                        android:ellipsize="end"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🎭 ANON"
+                        android:textColor="@color/accent"
+                        android:textSize="10sp"
+                        android:typeface="monospace"
+                        android:letterSpacing="0.08"
+                        android:layout_marginStart="8dp"/>
+
+                    <TextView
+                        android:id="@+id/liveBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="● LIVE"
+                        android:textColor="#FFFFFF"
+                        android:textSize="10sp"
+                        android:typeface="monospace"
+                        android:letterSpacing="0.08"
+                        android:background="@drawable/bg_live_badge"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:layout_marginStart="8dp"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/liveViewers"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="👁 0"
+                        android:textColor="@color/text_muted"
+                        android:textSize="11sp"
+                        android:layout_marginStart="6dp"
+                        android:visibility="gone"/>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/typingBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/terminal"
+                    android:textSize="11sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:layout_marginTop="1dp"
+                    android:text=""/>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/searchBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:minWidth="0dp"
+                android:text="🔍"
+                android:textSize="16sp"
+                android:textColor="@color/text"
+                android:background="?android:attr/selectableItemBackgroundBorderless"/>
+        </LinearLayout>
+
+        <!-- Aboriginal + Australian flag strip: red / yellow / blue -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:orientation="horizontal">
+
+            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#C8102E"/>
+            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#FFD100"/>
+            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#2A5DB0"/>
+        </LinearLayout>
+
+        <!-- Facebook-style tab bar: Chat | Posts | People | Live | Voice -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@color/fb_card"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp">
+
+            <Button
+                android:id="@+id/chatTab"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="💬 Chat"
+                android:textColor="@color/accent"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_drawer_button"
+                android:layout_marginEnd="2dp"/>
+
+            <Button
+                android:id="@+id/postsTab"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="📋 Posts"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"/>
+
+            <Button
+                android:id="@+id/peopleTab"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="👥 People"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"/>
+
+            <Button
+                android:id="@+id/liveTab"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="🔴 Live"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"/>
+
+            <Button
+                android:id="@+id/voiceTab"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="🎙️ Voice"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:layout_marginStart="2dp"/>
+
+            <Button
+                android:id="@+id/voiceMuteTab"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="🔇 Mute"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:layout_marginStart="2dp"
+                android:visibility="gone"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/searchBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@color/fb_card"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:gravity="center_vertical"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/searchInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Search messages"
+                android:textColorHint="@color/text_hint"
+                android:textColor="@color/text"
+                android:background="@drawable/bg_input"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:maxLines="1"
+                android:inputType="text"/>
+
+            <Button
+                android:id="@+id/searchClose"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="✕"
+                android:textSize="14sp"
+                android:textColor="@color/text"
+                android:background="?android:attr/selectableItemBackgroundBorderless"/>
+        </LinearLayout>
+
+        <ScrollView
+            android:id="@+id/scrollView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="10dp"
+            android:fillViewport="true"
+            android:background="@color/fb_page"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/messagesContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+        </ScrollView>
+
+        <!-- Posts feed: composer on top, live-now card, then posts -->
+        <LinearLayout
+            android:id="@+id/feedView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@color/fb_card"
+                android:padding="12dp"
+                android:gravity="center_vertical">
+
+                <EditText
+                    android:id="@+id/postInput"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Post something to the group…"
+                    android:textColorHint="@color/text_hint"
+                    android:textColor="@color/text"
+                    android:background="@drawable/bg_input"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:minHeight="48dp"
+                    android:maxLines="4"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:layout_marginEnd="8dp"/>
+
+                <Button
+                    android:id="@+id/postPhotoBtn"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:text="📷"
+                    android:textSize="18sp"
+                    android:background="@drawable/bg_input"
+                    android:layout_marginEnd="8dp"/>
+
+                <Button
+                    android:id="@+id/postBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="Post"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:background="@drawable/bg_accent_button"/>
+            </LinearLayout>
+
+            <!-- Photo attached to a post (0.5.0): thumbnail + remove -->
+            <LinearLayout
+                android:id="@+id/postPhotoRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@color/fb_card"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="12dp"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/postPhotoPreview"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:scaleType="centerCrop"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Photo attached"
+                    android:textColor="@color/text"
+                    android:textSize="13sp"
+                    android:paddingStart="12dp"/>
+
+                <Button
+                    android:id="@+id/postPhotoRemove"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:text="✕"
+                    android:textSize="16sp"
+                    android:textColor="@color/text"
+                    android:background="@drawable/bg_input"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/liveNowCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="#3D0F16"
+                android:padding="12dp"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/liveNowText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="🔴 LIVE NOW"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold"/>
+
+                <Button
+                    android:id="@+id/liveNowWatchBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="Watch"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/bg_live_badge"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/videoCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:padding="8dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/videoTitleText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="📹 Live video"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold"/>
+
+                    <Button
+                        android:id="@+id/videoLoveBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:minWidth="0dp"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="❤️"
+                        android:textSize="16sp"
+                        android:background="@drawable/bg_live_badge"
+                        android:visibility="gone"/>
+
+                    <Button
+                        android:id="@+id/videoEndBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="■ End video"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:background="@drawable/bg_live_badge"/>
+                </LinearLayout>
+
+                <TextureView
+                    android:id="@+id/videoView"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:layout_marginTop="8dp"/>
+
+                <TextView
+                    android:id="@+id/videoCommentsText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#E7E9EA"
+                    android:textSize="12sp"
+                    android:visibility="gone"
+                    android:layout_marginTop="6dp"/>
+
+                <LinearLayout
+                    android:id="@+id/videoCommentRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:visibility="gone"
+                    android:layout_marginTop="6dp">
+
+                    <EditText
+                        android:id="@+id/videoCommentInput"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:hint="Comment on the live video…"
+                        android:textColor="#F0F4F8"
+                        android:textColorHint="#5B6A75"
+                        android:textSize="13sp"
+                        android:maxLength="200"
+                        android:maxLines="1"
+                        android:background="@drawable/bg_input"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:layout_marginEnd="6dp"/>
+
+                    <Button
+                        android:id="@+id/videoCommentSend"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:text="Send"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/bg_accent_button"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <ScrollView
+                android:id="@+id/feedScroller"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:paddingTop="8dp"
+                android:fillViewport="true"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/feedContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"/>
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- People tab: member list, tap a name to DM -->
+        <LinearLayout
+            android:id="@+id/peopleView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@color/fb_card"
+                android:padding="12dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/peopleMembers"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="—"
+                    android:textColor="@color/text"
+                    android:textSize="14sp"/>
+
+                <TextView
+                    android:id="@+id/peopleBackups"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="@color/accent"
+                    android:textSize="14sp"/>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TAP A NAME TO DM"
+                android:textColor="@color/text_muted"
+                android:textSize="11sp"
+                android:letterSpacing="0.08"
+                android:paddingStart="16dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="6dp"/>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/peopleContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"/>
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- Menu page (was the drawer): your number, status, onion
+             and the settings. Opened from the avatar in the header. -->
+        <LinearLayout
+            android:id="@+id/menuView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingStart="22dp"
+                android:paddingEnd="22dp"
+                android:paddingTop="24dp"
+                android:paddingBottom="32dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <View
+                        android:layout_width="32dp"
+                        android:layout_height="3dp"
+                        android:background="@color/accent"
+                        android:layout_marginBottom="16dp"/>
+
+                    <TextView
+                        android:id="@+id/menuGroup"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="MeshChat"
+                        android:textColor="@color/text"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="-0.02"
+                        android:layout_marginBottom="2dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Encrypted over Tor"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp"
+                        android:layout_marginBottom="32dp"/>
+
+                    <TextView style="@style/SectionLabel" android:text="NAME"/>
+                    <TextView
+                        android:id="@+id/menuName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text"
+                        android:textSize="15sp"
+                        android:layout_marginBottom="4dp"/>
+
+                    <TextView style="@style/SectionLabel" android:text="TYPE"/>
+                    <TextView
+                        android:id="@+id/menuType"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/accent"
+                        android:textSize="15sp"
+                        android:layout_marginBottom="4dp"/>
+
+                    <TextView style="@style/SectionLabel" android:text="STATUS"/>
+                    <TextView
+                        android:id="@+id/menuStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/accent"
+                        android:textSize="14sp"
+                        android:layout_marginBottom="4dp"/>
+
+                    <TextView style="@style/SectionLabel" android:text="ONION"/>
+                    <TextView
+                        android:id="@+id/menuOnion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp"
+                        android:typeface="monospace"
+                        android:layout_marginBottom="4dp"
+                        android:text="—"/>
+
+                    <TextView style="@style/SectionLabel" android:text="DISAPPEARING MESSAGES"/>
+                    <Button
+                        android:id="@+id/ttlBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="Off"
+                        android:textColor="@color/accent"
+                        android:textSize="14sp"
+                        android:background="@drawable/bg_drawer_button"
+                        android:layout_marginBottom="14dp"/>
+
+                    <TextView style="@style/SectionLabel" android:text="GROUP"/>
+                    <TextView
+                        android:id="@+id/menuGroupName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text"
+                        android:textSize="14sp"
+                        android:layout_marginBottom="2dp"
+                        android:text="—"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/border_soft"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="16dp"/>
+
+                    <Button
+                        android:id="@+id/copyOnionBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginBottom="8dp"
+                        android:text="Copy onion address"
+                        android:textColor="@color/text"
+                        android:textSize="13sp"
+                        android:background="@drawable/bg_drawer_button"/>
+
+                    <Button
+                        android:id="@+id/clearHistoryBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginBottom="8dp"
+                        android:text="Clear chat history"
+                        android:textColor="@color/text"
+                        android:textSize="13sp"
+                        android:background="@drawable/bg_drawer_button"/>
+
+                    <Button
+                        android:id="@+id/muteBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginBottom="8dp"
+                        android:text="Mute notifications"
+                        android:textColor="@color/text"
+                        android:textSize="13sp"
+                        android:background="@drawable/bg_drawer_button"/>
+
+                    <Button
+                        android:id="@+id/soundBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginBottom="8dp"
+                        android:text="Sound: ON"
+                        android:textColor="@color/text"
+                        android:textSize="13sp"
+                        android:background="@drawable/bg_drawer_button"/>
+
+                    <Button
+                        android:id="@+id/quietBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginBottom="8dp"
+                        android:text="Quiet hours: OFF"
+                        android:textColor="@color/text"
+                        android:textSize="13sp"
+                        android:background="@drawable/bg_drawer_button"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/border_soft"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="14dp"/>
+
+                    <Button
+                        android:id="@+id/exportLogBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginBottom="8dp"
+                        android:text="Export log"
+                        android:textColor="@color/text"
+                        android:textSize="13sp"
+                        android:background="@drawable/bg_drawer_button"/>
+
+                    <Button
+                        android:id="@+id/leaveBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="Leave group"
+                        android:textColor="@color/danger"
+                        android:textSize="13sp"
+                        android:background="@drawable/bg_drawer_button"/>
+
+                    <TextView
+                        android:id="@+id/versionLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Version"
+                        android:textColor="@color/text_hint"
+                        android:textSize="10sp"
+                        android:gravity="center"
+                        android:layout_marginTop="24dp"
+                        android:letterSpacing="0.06"/>
+
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/replyBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@color/surface_hi"
+            android:padding="12dp"
+            android:gravity="center_vertical"
+            android:visibility="gone">
+
+            <View
+                android:layout_width="3dp"
+                android:layout_height="36dp"
+                android:background="@color/accent"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="12dp">
+
+                <TextView
+                    android:id="@+id/replyWho"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/accent"
+                    android:letterSpacing="0.02"
+                    android:maxLines="1"
+                    android:ellipsize="end"/>
+
+                <TextView
+                    android:id="@+id/replyPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_muted"
+                    android:maxLines="1"
+                    android:ellipsize="end"/>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/replyCancel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="✕"
+                android:textSize="14sp"
+                android:textColor="@color/text"
+                android:background="?android:attr/selectableItemBackgroundBorderless"/>
+        </LinearLayout>
+
+        <!-- Better design: hairline above the composer, softer
+             input area, and a clearer send affordance -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/border"/>
+
+        <LinearLayout
+            android:id="@+id/composerRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="16dp"
+            android:background="@color/fb_card"
+            android:gravity="bottom">
+
+            <ImageButton
+                android:id="@+id/photoBtn"
+                android:layout_width="44dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="6dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_gallery"
+                android:contentDescription="Send photo"
+                android:scaleType="centerInside"
+                android:padding="10dp"
+                android:alpha="0.7"/>
+
+            <EditText
+                android:id="@+id/msgInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Message anonymously…"
+                android:textColorHint="@color/text_hint"
+                android:textColor="@color/text"
+                android:background="@drawable/bg_input"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="14dp"
+                android:minHeight="52dp"
+                android:maxLines="5"
+                android:inputType="textMultiLine|textCapSentences"
+                android:layout_marginEnd="10dp"/>
+
+            <ImageButton
+                android:id="@+id/sendBtn"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_send_circle"
+                android:src="@drawable/ic_send_arrow"
+                android:contentDescription="Send"
+                android:scaleType="centerInside"
+                android:padding="15dp"
+                android:elevation="2dp"
+                android:alpha="0"
+                android:scaleX="0.7"
+                android:scaleY="0.7"
+                android:enabled="false"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/scrollBtn"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="118dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:text="↓"
+        android:textSize="18sp"
+        android:textColor="#0B0E13"
+        android:background="@drawable/bg_send_circle"
+        android:elevation="4dp"
+        android:visibility="gone"/>
+
+</FrameLayout>

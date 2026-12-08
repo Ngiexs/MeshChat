@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <!-- Aboriginal + Australian flag strip: red / yellow / blue -->
+        <LinearLayout
+            android:layout_width="120dp"
+            android:layout_height="4dp"
+            android:orientation="horizontal"
+            android:layout_marginBottom="28dp">
+
+            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#C8102E"/>
+            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#FFD100"/>
+            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#2A5DB0"/>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="\uD83C\uDFAD"
+            android:textSize="44sp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Better design: icon in an accent ring, chips underneath -->
+        <FrameLayout
+            android:layout_width="148dp"
+            android:layout_height="148dp"
+            android:background="@drawable/bg_launch_ring"
+            android:padding="14dp">
+
+            <ImageView
+                android:id="@+id/launchIcon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/ic_launcher_foreground"
+                android:alpha="0"
+                android:contentDescription="MeshChat"/>
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/launchTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MESHCHAT"
+            android:textColor="@color/text"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:typeface="monospace"
+            android:letterSpacing="0.08"
+            android:layout_marginTop="24dp"
+            android:alpha="0"/>
+
+        <TextView
+            android:id="@+id/launchSub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No name. No number. No trace."
+            android:textColor="@color/text_muted"
+            android:textSize="13sp"
+            android:typeface="monospace"
+            android:layout_marginTop="6dp"
+            android:alpha="0"/>
+
+        <View
+            android:layout_width="32dp"
+            android:layout_height="3dp"
+            android:background="@color/accent"
+            android:layout_marginTop="18dp"/>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="16dp">
+
+            <TextView style="@style/Chip" android:text="NO ACCOUNTS"/>
+            <TextView
+                style="@style/Chip"
+                android:text="NO SERVERS"
+                android:layout_marginStart="8dp"/>
+            <TextView
+                style="@style/Chip"
+                android:text="TOR ONLY"
+                android:layout_marginStart="8dp"/>
+        </LinearLayout>
+
+        <TextView
+            style="@style/MonoLabel"
+            android:text="> stay anonymous_"
+            android:textColor="@color/terminal"
+            android:layout_marginTop="18dp"/>
+
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/launchSpinner"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="72dp"
+        android:indeterminateTint="@color/accent"
+        android:alpha="0"/>
+
+    <TextView
+        android:id="@+id/versionText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="48dp"
+        android:text="version 0.4.4-beta1"
+        android:textColor="@color/text_hint"
+        android:textSize="10sp"
+        android:letterSpacing="0.1"/>
+
+</FrameLayout>
