@@ -39,27 +39,58 @@ No full Android build was run here (no Android SDK on this
 machine) — compile in Android Studio and test on two phones
 before trusting it.
 
+## Signing a release — keep the key off GitHub
+
+- Make a new signing key in Android Studio before your next
+  release: the old `release.keystore` was uploaded to the
+  public GitHub repo by mistake, so it is burned — never use
+  it again, even though the file has now been deleted from
+  the repo (it is still in the repo's history).
+- Never upload a keystore or `release.properties` (it holds
+  the keystore password) to GitHub. Keep both on your computer
+  only. `.gitignore` now blocks `*.keystore`, `*.jks` and
+  `release.properties` — but the GitHub repo's own `.gitignore`
+  is still the Android Studio default, where the keystore lines
+  are commented out, so replace that file with this project's
+  `.gitignore` before you push again, and check the file list
+  on GitHub before you commit.
+
 ## How to use it
 
-1. **Host — start a group:** pick a group name and a secret
-   passphrase, tap Connect as Host.
-2. **Share the invite:** tap Share / Show QR in the drawer.
-   The QR (or paste text) is the full credential — group name,
-   passphrase, salt, onion address and group key. Treat it as a
-   secret: anyone with it can join.
-3. **Join:** the other phone scans the QR or pastes the text
-   and taps Connect as Join. Typing just the group name +
-   passphrase is not enough — the full credential is needed.
-4. **Chat, post, go live:** use the Chat | Posts tabs at the
+1. **Join:** install the app, pick your 2-digit number and
+   tap Connect. No QR, no invite, no typing an address — there
+   is one public room and every phone shares the same onion
+   address, so your phone finds the group on its own. The
+   first phone to open the room hosts it; the rest join
+   automatically.
+2. **Chat, post, go live:** use the Chat | Posts tabs at the
    top. Tap 📷 in the post composer to attach a photo to a
    post. "📹 Go Live with Video" in the drawer starts direct
    video.
-5. **Backup:** a second phone that joined with the full
-   credential becomes a backup and takes over as host if the
-   host's phone dies (about 60–90 seconds).
-6. **Staying connected:** the app tries to stay alive when
+3. **Backup:** every phone in the room is a backup and takes
+   over as host if the host's phone dies (about 60–90 seconds).
+4. **Staying connected:** the app tries to stay alive when
    swiped away and to notify you of new messages with an
    inline reply. See the limits below — Android throttles this.
+
+## Public room keys
+
+There is one public room. Its onion address, hidden-service
+keys and passphrase live ONLY in
+`app/src/main/java/com/bitzlink/PublicRoomSecrets.kt` — a plain
+Kotlin file, no Gradle wiring needed, just drop in the files
+and build. It is NEVER in the source code anywhere else and
+NEVER on GitHub — `.gitignore` blocks it.
+
+The group key is derived on every phone from that fixed
+passphrase with the legacy group-name salt, so every phone
+computes the identical key. No QR, no paste, no invite: anyone
+with the built APK can join the room and read everything in it.
+That is the design — a public room with encrypted transport,
+not a private group. Do NOT upload `PublicRoomSecrets.kt`,
+or a zip containing it, to GitHub. If the room ever needs to
+go private again, generate new keys, put them in a new
+`PublicRoomSecrets.kt`, and ship a new build to everyone.
 
 ## Colours
 
@@ -92,9 +123,12 @@ screens. Status and prompt lines are hacker-terminal green
 
 ## Security — what to know
 
-- The group key is shared by the whole group, by design. The
-  QR / paste credential contains the passphrase, salt, group
-  key and onion identity — treat it as a secret.
+- This is a PUBLIC room, not a private group. The group key
+  is shared by the whole room, by design, and it is derived
+  from a fixed passphrase that lives in `PublicRoomSecrets.kt`
+  (see "Public room keys" above). Anyone with the built APK
+  can join and read everything. The encryption (AES-GCM over
+  Tor) keeps anyone WITHOUT the app from reading traffic.
 - Anyone with the group key can send a message under any
   name: the HELLO proof proves you know the key, not who you
   are. Real per-member identity would need each member to
