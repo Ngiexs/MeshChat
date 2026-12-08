@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MeshChat holds secrets: the group passphrase / group key and the
+     Tor hidden-service private key. None of it may leave the phone
+     in a backup. Auto Backup is also off in the manifest
+     (allowBackup=false); these rules are the backstop if that is
+     ever re-enabled. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="file" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="external" path="." />
+</full-backup-content>
