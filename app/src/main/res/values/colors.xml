@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#000000</color> <!-- anonymous black -->
+    <color name="bg_alt">#0A0D12</color>
+    <color name="surface">#161B24</color>
+    <color name="surface_hi">#1E2531</color>
+    <color name="surface_hi2">#262E3D</color>
+    <color name="border">#2A3344</color>
+    <color name="border_soft">#1F2632</color>
+
+    <color name="accent">#FFD100</color> <!-- Aboriginal yellow -->
+    <color name="accent_dim">#C8102E</color> <!-- Australian flag / Aboriginal red -->
+    <color name="terminal">#00FF41</color> <!-- hacker-terminal green, status text only -->
+    <color name="accent_soft">#332A00</color>
+    <!-- Facebook dark mode: page, card grey, divider, Facebook blue -->
+    <color name="fb_page">#18191A</color>
+    <color name="fb_card">#242526</color>
+    <color name="fb_divider">#3A3B3C</color>
+    <color name="fb_blue">#1877F2</color>
+    <color name="fb_blue_dark">#0D5CB6</color>
+    <color name="flag_blue">#00247D</color>
+    <color name="flag_blue_bright">#2A5DB0</color>
+    <color name="aboriginal_red">#C8102E</color>
+
+    <color name="text">#F0F4F8</color>
+    <color name="text_muted">#8B96A7</color>
+    <color name="text_hint">#5A6577</color>
+
+    <color name="danger">#FF6B6B</color>
+    <color name="warning">#FFB854</color>
+
+    <color name="bubble_mine">#0084FF</color> <!-- Messenger blue, own bubbles -->
+    <color name="bubble_mine_text">#FFFFFF</color>
+    <color name="bubble_theirs">#242526</color> <!-- Facebook card grey -->
+    <color name="bubble_theirs_text">#F0F4F8</color>
+    <color name="bubble_mine_dm">#1877F2</color> <!-- Facebook blue -->
+    <color name="bubble_theirs_dm">#242526</color>
+    <color name="bubble_dm_border">#3A5A8C</color>
+</resources>
