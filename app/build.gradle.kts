@@ -1,0 +1,66 @@
+plugins {
+    id("com.android.application")
+}
+
+// AGP 9 build file — this is the file the phone builds with. Do NOT
+// replace it with an AGP 8 file: AGP 9 compiles Kotlin itself and
+// refuses the org.jetbrains.kotlin.android plugin, and AGP 8 files
+// fail on this phone (guava cannot be resolved). The Kotlin compiler
+// comes from the kotlin-gradle-plugin jar on the root classpath
+// (see ../build.gradle.kts, 2.3.21).
+
+// Public room keys (0.5.3): the room's onion address, hidden-service
+// keys and passphrase live ONLY in PublicRoomSecrets.kt (a plain
+// gitignored Kotlin file — see .gitignore and README). No Gradle
+// wiring is needed for them: just drop in the files and build.
+// That file is never committed to GitHub.
+
+android {
+    namespace = "com.bitzlink"
+    compileSdk = 34
+    // Pin the build tools to 36.0.0: its aapt2 runs on this ARM phone,
+    // while 34.0.0's aapt2 is x86-64 only ("Exec format error").
+    buildToolsVersion = "36.0.0"
+
+    // libtor.so must be extracted at install time or Tor cannot load
+    // it — do not put android:extractNativeLibs in the manifest.
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    defaultConfig {
+        applicationId = "com.bitzlink"
+        minSdk = 26
+        targetSdk = 34
+        versionCode = 1
+        versionName = "0.5.3-beta1"
+        // libtor.so is supplied for arm64-v8a only (see jniLibs/).
+        // Only build that ABI, otherwise the APK would ship without
+        // Tor on other architectures and TorManager would fail.
+        ndk {
+            abiFilters += "arm64-v8a"
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
+    }
+}
+
+dependencies {
+    implementation("com.google.zxing:core:3.5.3")
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
+}
