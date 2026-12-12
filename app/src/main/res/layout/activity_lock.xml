@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App lock screen. Black like the launch screen so the
+     logo blends in. Shows no chat content, no room names,
+     nothing but the PIN pad (or the call controls while a
+     call is ringing/live). FLAG_SECURE is set in code. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingStart="32dp"
+        android:paddingEnd="32dp"
+        android:paddingTop="48dp"
+        android:paddingBottom="32dp">
+
+        <ImageView
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:src="@drawable/meshchat_logo"
+            android:scaleType="fitCenter"
+            android:contentDescription="MeshChat"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="MeshChat"
+            android:textColor="@color/text"
+            android:textSize="24sp"
+            android:textStyle="bold"/>
+
+        <!-- PIN entry -->
+        <LinearLayout
+            android:id="@+id/lockPinContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/lockPromptText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Enter your PIN"
+                android:textColor="@color/text_muted"
+                android:textSize="14sp"/>
+
+            <TextView
+                android:id="@+id/lockDotsText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text=""
+                android:textColor="@color/text"
+                android:textSize="28sp"
+                android:letterSpacing="0.3"/>
+
+            <TextView
+                android:id="@+id/lockErrorText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text=""
+                android:textColor="@color/warning"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:visibility="gone"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/lockKey1"
+                        style="@style/LockKey"
+                        android:text="1"/>
+                    <Button
+                        android:id="@+id/lockKey2"
+                        style="@style/LockKey"
+                        android:text="2"/>
+                    <Button
+                        android:id="@+id/lockKey3"
+                        style="@style/LockKey"
+                        android:text="3"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/lockKey4"
+                        style="@style/LockKey"
+                        android:text="4"/>
+                    <Button
+                        android:id="@+id/lockKey5"
+                        style="@style/LockKey"
+                        android:text="5"/>
+                    <Button
+                        android:id="@+id/lockKey6"
+                        style="@style/LockKey"
+                        android:text="6"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/lockKey7"
+                        style="@style/LockKey"
+                        android:text="7"/>
+                    <Button
+                        android:id="@+id/lockKey8"
+                        style="@style/LockKey"
+                        android:text="8"/>
+                    <Button
+                        android:id="@+id/lockKey9"
+                        style="@style/LockKey"
+                        android:text="9"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/lockKeyFingerprint"
+                        style="@style/LockKey"
+                        android:text="👆"
+                        android:visibility="invisible"/>
+                    <Button
+                        android:id="@+id/lockKey0"
+                        style="@style/LockKey"
+                        android:text="0"/>
+                    <Button
+                        android:id="@+id/lockKeyBack"
+                        style="@style/LockKey"
+                        android:text="⌫"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/lockUnlockBtn"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="24dp"
+                android:text="Unlock"
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                android:background="@drawable/bg_accent_button"
+                android:enabled="false"/>
+        </LinearLayout>
+
+        <!-- Call controls while locked: ringing or in-call.
+             Answering here never unlocks chat; hanging up
+             returns to the PIN pad. -->
+        <LinearLayout
+            android:id="@+id/lockCallContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/lockCallTitleText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Incoming call"
+                android:textColor="@color/text"
+                android:textSize="20sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/lockCallPeerText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                android:textColor="@color/text_muted"
+                android:textSize="16sp"/>
+
+            <TextView
+                android:id="@+id/lockCallTimerText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="00:00"
+                android:textColor="@color/text_muted"
+                android:textSize="16sp"
+                android:visibility="gone"/>
+
+            <LinearLayout
+                android:id="@+id/lockRingingRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="36dp"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/lockDeclineBtn"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="56dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="Decline"
+                    android:textColor="@color/text"
+                    android:textSize="16sp"
+                    android:background="@drawable/bg_drawer_button"/>
+                <Button
+                    android:id="@+id/lockAcceptBtn"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="56dp"
+                    android:layout_marginStart="8dp"
+                    android:text="Accept"
+                    android:textColor="@android:color/white"
+                    android:textSize="16sp"
+                    android:background="@drawable/bg_accent_button"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/lockInCallRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="36dp"
+                android:orientation="horizontal"
+                android:visibility="gone">
+                <Button
+                    android:id="@+id/lockMuteBtn"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="56dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="🔇 Mute"
+                    android:textColor="@color/text"
+                    android:textSize="16sp"
+                    android:background="@drawable/bg_drawer_button"/>
+                <Button
+                    android:id="@+id/lockEndBtn"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="56dp"
+                    android:layout_marginStart="8dp"
+                    android:text="End call"
+                    android:textColor="@android:color/white"
+                    android:textSize="16sp"
+                    android:background="@drawable/bg_accent_button"/>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/lockUsePinBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="Unlock with PIN"
+                android:textColor="@color/fb_blue"
+                android:textSize="15sp"
+                android:background="@android:color/transparent"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

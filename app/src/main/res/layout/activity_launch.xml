@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <!-- Dylon's logo: the glowing mesh chat-bubble. The JPEG
+             has a black background, so the screen is black too and
+             the logo blends in with no visible edge. The logo
+             artwork keeps its colours; everything else on this
+             screen is monochrome (white/grey) — no red, yellow
+             or blue anywhere. -->
+        <ImageView
+            android:id="@+id/launchIcon"
+            android:layout_width="280dp"
+            android:layout_height="280dp"
+            android:src="@drawable/meshchat_logo"
+            android:scaleType="fitCenter"
+            android:alpha="0"
+            android:contentDescription="MeshChat"/>
+
+        <TextView
+            android:id="@+id/launchTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MeshChat"
+            android:textColor="@color/text"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.02"
+            android:layout_marginTop="24dp"
+            android:alpha="0"/>
+
+        <TextView
+            android:id="@+id/launchSub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No name. No number. No trace."
+            android:textColor="@color/text_muted"
+            android:textSize="13sp"
+            android:typeface="monospace"
+            android:layout_marginTop="6dp"
+            android:alpha="0"/>
+
+        <View
+            android:layout_width="32dp"
+            android:layout_height="3dp"
+            android:background="@color/border"
+            android:layout_marginTop="18dp"/>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                style="@style/Chip"
+                android:background="@drawable/bg_launch_chip"
+                android:textColor="@color/text_muted"
+                android:text="NO ACCOUNTS"/>
+            <TextView
+                style="@style/Chip"
+                android:background="@drawable/bg_launch_chip"
+                android:textColor="@color/text_muted"
+                android:text="NO SERVERS"
+                android:layout_marginStart="8dp"/>
+            <TextView
+                style="@style/Chip"
+                android:background="@drawable/bg_launch_chip"
+                android:textColor="@color/text_muted"
+                android:text="TOR ONLY"
+                android:layout_marginStart="8dp"/>
+        </LinearLayout>
+
+        <TextView
+            style="@style/MonoLabel"
+            android:text="> stay anonymous_"
+            android:textColor="@color/terminal"
+            android:layout_marginTop="18dp"/>
+
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/launchSpinner"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="72dp"
+        android:indeterminateTint="@android:color/white"
+        android:alpha="0"/>
+
+    <TextView
+        android:id="@+id/versionText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="48dp"
+        android:text="Version 0.5.4-beta1"
+        android:textColor="@color/text_hint"
+        android:textSize="10sp"
+        android:letterSpacing="0.1"/>
+
+</FrameLayout>

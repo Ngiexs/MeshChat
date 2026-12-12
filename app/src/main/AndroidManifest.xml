@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING"/>
+    <!-- USE_EXACT_ALARM only: auto-granted, and it is what the
+         watchdog's setExactAndAllowWhileIdle needs.
+         SCHEDULE_EXACT_ALARM needs a user grant on API 31+ and
+         would throw without it. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Incoming calls (Fix 2): the call notification uses a
+         full-screen intent so it rings over the lock screen. -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- City labels only: coarse location, "City, Country".
+         No precise fix is used. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <!-- Camera only for scanning a private-room invite QR code.
+         Asked at scan time; paste works without it. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <!-- App lock fingerprint unlock (framework BiometricPrompt).
+         USE_BIOMETRIC is API 28+; USE_FINGERPRINT covers the
+         API 28 availability check. Both are normal permissions,
+         granted at install, no runtime prompt. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <uses-permission android:name="android.permission.USE_FINGERPRINT"/>
+    <uses-feature
+        android:name="android.hardware.fingerprint"
+        android:required="false"/>
+
+
+    <application
+        android:name=".MeshChatApp"
+        android:label="MeshChat"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="false"
+        android:extractNativeLibs="true"
+        android:allowBackup="false"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules">
+
+        <activity
+            android:name=".LaunchActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".ChatActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
+
+        <activity
+            android:name=".RelayMapActivity"
+            android:exported="false"/>
+
+        <!-- App lock screen (PIN + fingerprint). singleTop so
+             a call/message notification tap while locked brings
+             this screen forward instead of clearing it. -->
+        <activity
+            android:name=".LockActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden"/>
+
+        <service
+            android:name=".MeshService"
+            android:foregroundServiceType="dataSync|remoteMessaging"
+            android:stopWithTask="false"
+            android:exported="false"/>
+
+        <receiver
+            android:name=".ReplyReceiver"
+            android:exported="false"/>
+
+        <!-- Fires after a swipe-kill / crash, and every 15 min as a
+             watchdog, to bring the service (and Tor) back. -->
+        <receiver
+            android:name=".ServiceRestartReceiver"
+            android:exported="false"/>
+
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

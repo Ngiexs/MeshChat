@@ -1,0 +1,18 @@
+# Gradle / Android build outputs
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+# OS files
+.DS_Store
+Thumbs.db
+# Keystores (never commit signing keys)
+*.jks
+*.keystore
+# Signing passwords (never commit — this file holds the keystore password)
+release.properties
+# Public room keys (never commit — the room's onion + HS keys +
+# passphrase live ONLY in this file; it ships inside the zip, see README)
+app/src/main/java/com/bitzlink/PublicRoomSecrets.kt

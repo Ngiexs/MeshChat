@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rich LIVE NOW banner: deep red gradient, rounded corners. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="12dp"/>
+    <gradient
+        android:angle="135"
+        android:startColor="#7A0E18"
+        android:centerColor="#A30E1E"
+        android:endColor="#C8102E"
+        android:type="linear"/>
+</shape>

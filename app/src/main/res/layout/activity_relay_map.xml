@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Relay Map: network-topology view + an actual map (WebView /
+     OpenStreetMap, Leaflet). Map pins are at MAIN city centres
+     only — main city, never a suburb or house. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/fb_page"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/relayTitleText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Relay Map"
+        android:textColor="@color/text"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp"/>
+
+    <TextView
+        android:id="@+id/relayStatsText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_muted"
+        android:textSize="13sp"
+        android:layout_marginBottom="8dp"
+        android:text="—"/>
+
+    <Button
+        android:id="@+id/relayMapToggleBtn"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:text="Show network"
+        android:textColor="@color/accent"
+        android:textSize="13sp"
+        android:background="@drawable/bg_drawer_button"
+        android:layout_marginBottom="8dp"/>
+
+    <com.bitzlink.RelayMapView
+        android:id="@+id/relayMapView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/fb_card"/>
+
+    <WebView
+        android:id="@+id/relayMapWebView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone"/>
+
+    <TextView
+        android:id="@+id/relayNoteText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Pins are at the city centre, not anyone's house. Only host + backups share a city — the main city only, never a suburb. Blue dashed lines join the host to each backup. Map tiles load through Tor, so OpenStreetMap never sees your IP. Tor is slower, so tiles may take a few seconds."
+        android:textColor="@color/text_muted"
+        android:textSize="12sp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="12dp"/>
+
+    <Button
+        android:id="@+id/relayCloseBtn"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Close"
+        android:textColor="@color/text"
+        android:textSize="13sp"
+        android:background="@drawable/bg_drawer_button"/>
+
+</LinearLayout>
